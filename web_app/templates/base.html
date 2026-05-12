@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <div class="app-container">
+        <aside class="sidebar glass-panel" style="border-radius: 0; border-top: none; border-bottom: none; border-left: none;">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-brand">
+                <i class="ri-book-read-fill"></i> LMS Pro
+            </a>
+            
+            <nav class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    <i class="ri-dashboard-line"></i> Dashboard
+                </a>
+                <a href="{{ url_for('books') }}" class="nav-link {% if request.endpoint == 'books' %}active{% endif %}">
+                    <i class="ri-book-2-line"></i> Inventory
+                </a>
+                <a href="{{ url_for('billing') }}" class="nav-link {% if request.endpoint == 'billing' %}active{% endif %}">
+                    <i class="ri-arrow-left-right-line"></i> Transactions
+                </a>
+                
+                <div style="flex-grow: 1;"></div>
+                
+                <a href="{{ url_for('logout') }}" class="nav-link" style="margin-top: auto;">
+                    <i class="ri-logout-box-r-line"></i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="alerts">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+        {% block login_content %}{% endblock %}
+    {% endif %}
+</body>
+</html>

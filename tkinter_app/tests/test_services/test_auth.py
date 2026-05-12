@@ -42,5 +42,10 @@ class TestAuthService(unittest.TestCase):
         user = self.auth_service.login("admin", "wrongpass")
         self.assertIsNone(user)
 
+    def test_login_with_wrong_password(self):
+    """This test intentionally fails to demonstrate failure detection"""
+    result = self.auth_service.login("admin", "wrongpassword")
+    self.assertTrue(result, "Expected login to succeed but it failed")  # Will FAIL
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex-between mb-4">
+    <h1>Transactions & Billing</h1>
+</div>
+
+<div style="display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+    <!-- Issue Book Form -->
+    <div class="glass-panel" style="padding: 1.5rem; flex: 1; min-width: 300px;">
+        <h2><i class="ri-arrow-right-up-line" style="color: var(--danger-color);"></i> Issue Book</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.875rem;">Issue a book to the current logged-in user.</p>
+        
+        <form method="POST" action="{{ url_for('issue_book') }}">
+            <div class="form-group">
+                <label>Book ID</label>
+                <input type="number" name="book_id" required placeholder="Enter Book ID to issue...">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="ri-check-line"></i> Issue Book</button>
+        </form>
+    </div>
+
+    <!-- Return Book Form -->
+    <div class="glass-panel" style="padding: 1.5rem; flex: 1; min-width: 300px;">
+        <h2><i class="ri-arrow-left-down-line" style="color: var(--success-color);"></i> Return Book</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.875rem;">Return a book that was previously issued.</p>
+        
+        <form method="POST" action="{{ url_for('return_book') }}">
+            <div class="form-group">
+                <label>Book ID</label>
+                <input type="number" name="book_id" required placeholder="Enter Book ID to return...">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; background: var(--surface-color); color: var(--text-main); border: 1px solid var(--border-color);"><i class="ri-arrow-go-back-line"></i> Return Book</button>
+        </form>
+    </div>
+</div>
+
+<!-- Search -->
+<div class="flex-between mb-4">
+    <h2>Transaction History</h2>
+    <form method="GET" action="{{ url_for('billing') }}" style="display: flex; gap: 0.5rem;">
+        <input type="text" name="search" placeholder="Search user or book title..." value="{{ search_term or '' }}" style="width: 250px;">
+        <button type="submit" class="btn btn-primary"><i class="ri-search-line"></i> Search</button>
+        {% if search_term %}
+        <a href="{{ url_for('billing') }}" class="btn glass-panel">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Transactions Table -->
+<div class="table-container glass-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Trans. ID</th>
+                <th>Date</th>
+                <th>User</th>
+                <th>Book Title</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td>{{ t.id }}</td>
+                <td>{{ t.transaction_date }}</td>
+                <td>{{ t.username }}</td>
+                <td>{{ t.book_title }}</td>
+                <td>
+                    {% if t.type == 'issue' %}
+                        <span style="display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(239, 68, 68, 0.1); color: var(--danger-color); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500;">
+                            <i class="ri-arrow-right-up-line"></i> Issued
+                        </span>
+                    {% else %}
+                        <span style="display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(16, 185, 129, 0.1); color: var(--success-color); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500;">
+                            <i class="ri-arrow-left-down-line"></i> Returned
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No transactions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
